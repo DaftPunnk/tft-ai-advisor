@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Environment
+.env
+.env.local
+*.key
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+*.zip
+*.mp4
+*.mov
+recordings/
+TFT-Shop-S17-1/
+hero_assets/raw_icons/
+yolov8n.pt
+*.pt
+S16_backup.zip
+tft_ai_model.zip
+
+# Personal notes (don't push)
+NOTES_S17.md
+BUG_LOG.md
+DEMO_LOG.md
+FUTURE.md
+.obsidian/
+.claude/
+CLAUDE.md
