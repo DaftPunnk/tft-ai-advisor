@@ -154,3 +154,51 @@ Estimated start: mid-May 2026
   不新建仓库(覆盖 v1,git 保留历史)
 - ❌ No premature optimization (ship v2 first, then iterate)
   不过早优化(先发布 v2,再迭代)
+
+---
+
+## 2026-05-11 Update 3: Traits/Items API Findings / 羁绊与装备数据 API 发现
+
+### Champions: SUCCESS / 英雄数据:成功
+✅ Data Dragon `tft-champion.json` returns S17 champions when filtered by `TFT17_` prefix in `data.id` field.
+✅ Successfully extracted 64 Set 17 combat champions, saved to `data/champions_s17.json`.
+
+### Traits & Items: ARCHITECTURAL DEAD END / 羁绊和装备:架构层死胡同
+**Riot's Data Dragon API only returns id/name/image for traits and items — no effect descriptions, no numerical values.**
+**Riot 的 Data Dragon API 对 traits 和 items 只返回 id/name/image — 没有效果描述,没有数值。**
+
+测试的 endpoint:
+- `https://ddragon.leagueoflegends.com/cdn/{v}/data/en_US/tft-trait.json` → schema: id, name, image only
+- `https://ddragon.leagueoflegends.com/cdn/{v}/data/en_US/tft-item.json` → schema: id, name, image only
+
+This is **by design**, per Riot's official documentation:
+"Includes the id, translated name, and image for all traits for all active sets."
+
+Data Dragon is for **UI rendering** (icons + i18n labels), not for **game logic data**.
+Data Dragon 是为**UI 渲染**(图标 + 翻译)设计的,不提供**游戏逻辑数据**。
+
+### Implication for RAG / 对 RAG 的影响
+RAG 用例如:"N.O.V.A. 4 件套效果是什么"
+需要的数据:激活条件、每档加成、具体数值、英雄列表
+**Data Dragon 没有这些数据 → 这个 endpoint 对 RAG 无用(只能拿到图标列表)**
+
+### Options to Evaluate Next Session / 下次评估的选项
+- **A. Riot Developer API** — 需要 API key,主要给 match 数据,traits 详细数据**是否包含未知**
+- **B. Third-party data sites** — MetaTFT/metasrc 等,大多付费 API,免费爬虫=灰色
+- **C. Manual curation** — 用今晚拉到的 64 个 champion id/name 作骨架,手工整理 traits 详细效果到 markdown
+- **D. Game client extraction** — 从 LoL 客户端 .bin 文件提取,超出 RAG 项目范围
+
+### Engineering Lesson / 工程教训
+**今晚再次验证:决策前要先验证 API schema,不能假设 "API 有详细数据"。**
+**Reconfirmed tonight: verify API schema BEFORE writing decisions. Never assume "API has detailed data."**
+
+5/7 决策文档假设 Data Dragon = 全量游戏数据 → 今晚发现只是 UI 索引层。
+5/7 decision doc assumed Data Dragon = full game data → tonight discovered it's only the UI index layer.
+
+### Working Files State / 工作文件现状
+- `scripts/fetch_riot_data.py` 当前能成功拉 champions 数据并保存,traits/items 部分只 print 结构未保存
+- `data/champions_s17.json` 已生成,64 entries
+- `data/traits_s17.json` 和 `data/items_s17.json` **未生成**(等下次决策后再做)
+
+Decision deferred: which path for trait/item detailed data.
+决策推迟:trait/item 详细数据走哪条路。
