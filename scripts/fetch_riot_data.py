@@ -24,6 +24,10 @@ TRAIT_URL_TEMPLATE = "https://ddragon.leagueoflegends.com/cdn/{version}/data/en_
 # Item data URL template
 ITEM_URL_TEMPLATE = "https://ddragon.leagueoflegends.com/cdn/{version}/data/en_US/tft-item.json"
 
+# CommunityDragon TFT 数据(Data Dragon 的 tft-champion.json 不带 traits,这里补)
+# CommunityDragon TFT data (Data Dragon's tft-champion.json lacks per-champion traits)
+COMMUNITY_DRAGON_TFT_URL = "https://raw.communitydragon.org/latest/cdragon/tft/en_us.json"
+
 
 def get_latest_version() -> str:
     """获取最新游戏版本号 / Get the latest game version number"""
@@ -55,6 +59,29 @@ def fetch_items(version: str) -> dict:
     response = requests.get(url)
     response.raise_for_status()
     return response.json()
+
+
+def fetch_champion_traits_from_cdragon(set_number: str) -> dict[str, list[str]]:
+    """从 CommunityDragon 拉取 {apiName: [trait display names]} 映射
+    Pull {apiName: [trait display names]} mapping from CommunityDragon.
+
+    Data Dragon 的 tft-champion.json 不含每个英雄所属羁绊,CommunityDragon 有
+    Data Dragon's tft-champion.json lacks per-champion traits; CommunityDragon has them
+    """
+    response = requests.get(COMMUNITY_DRAGON_TFT_URL, timeout=60)
+    response.raise_for_status()
+    payload = response.json()
+
+    set_block = payload.get("sets", {}).get(set_number, {})
+    champions = set_block.get("champions", [])
+
+    mapping: dict[str, list[str]] = {}
+    for champ in champions:
+        api_name = champ.get("apiName")
+        traits = champ.get("traits", [])
+        if api_name:
+            mapping[api_name] = list(traits)
+    return mapping
 
 
 if __name__ == "__main__":
@@ -92,6 +119,26 @@ if __name__ == "__main__":
         set17_combat[champ_id] = value
 
     print(f"Set 17 combat champions: {len(set17_combat)}")
+
+    # 从 CommunityDragon 补 traits 字段(Data Dragon 不提供)
+    # Enrich with traits from CommunityDragon (Data Dragon doesn't carry them)
+    print("\nFetching champion traits from CommunityDragon...")
+    cdragon_traits = fetch_champion_traits_from_cdragon("17")
+    print(f"CommunityDragon set 17 champion records: {len(cdragon_traits)}")
+
+    missing_in_cdragon: list[str] = []
+    for champ_id, value in set17_combat.items():
+        if champ_id in cdragon_traits:
+            value["traits"] = cdragon_traits[champ_id]
+        else:
+            value["traits"] = []
+            missing_in_cdragon.append(champ_id)
+
+    if missing_in_cdragon:
+        print(
+            f"WARN: {len(missing_in_cdragon)} champion(s) have no CDragon traits "
+            f"entry, defaulted to []: {missing_in_cdragon}"
+        )
 
     # 存到 data/champions_s17.json
     # Save to data/champions_s17.json

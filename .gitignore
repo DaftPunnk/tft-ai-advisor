@@ -27,6 +27,9 @@ Thumbs.db
 *.mp4
 *.mov
 recordings/
+# ChromaDB local data (regenerable from build_knowledge.py)
+chroma_db/
+data/chroma_db/
 TFT-Shop-S17-1/
 hero_assets/raw_icons/
 yolov8n.pt

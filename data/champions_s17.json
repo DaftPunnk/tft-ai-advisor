@@ -12,7 +12,12 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Anima",
+      "Primordian",
+      "Rogue"
+    ]
   },
   "TFT17_Belveth": {
     "id": "TFT17_Belveth",
@@ -27,7 +32,12 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Primordian",
+      "Challenger",
+      "Marauder"
+    ]
   },
   "TFT17_MissFortune": {
     "id": "TFT17_MissFortune",
@@ -42,7 +52,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Gun Goddess",
+      "Choose Trait"
+    ]
   },
   "TFT17_Akali": {
     "id": "TFT17_Akali",
@@ -57,7 +71,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "N.O.V.A.",
+      "Marauder"
+    ]
   },
   "TFT17_Bard": {
     "id": "TFT17_Bard",
@@ -72,7 +90,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Meeple",
+      "Conduit"
+    ]
   },
   "TFT17_Jinx": {
     "id": "TFT17_Jinx",
@@ -87,7 +109,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Anima",
+      "Challenger"
+    ]
   },
   "TFT17_Illaoi": {
     "id": "TFT17_Illaoi",
@@ -102,7 +128,12 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Anima",
+      "Vanguard",
+      "Shepherd"
+    ]
   },
   "TFT17_Aurora": {
     "id": "TFT17_Aurora",
@@ -117,7 +148,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Anima",
+      "Voyager"
+    ]
   },
   "TFT17_Fiora": {
     "id": "TFT17_Fiora",
@@ -132,7 +167,12 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Divine Duelist",
+      "Anima",
+      "Marauder"
+    ]
   },
   "TFT17_Gnar": {
     "id": "TFT17_Gnar",
@@ -147,7 +187,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Meeple",
+      "Sniper"
+    ]
   },
   "TFT17_Fizz": {
     "id": "TFT17_Fizz",
@@ -162,7 +206,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Meeple",
+      "Rogue"
+    ]
   },
   "TFT17_Rammus": {
     "id": "TFT17_Rammus",
@@ -177,7 +225,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Meeple",
+      "Bastion"
+    ]
   },
   "TFT17_Poppy": {
     "id": "TFT17_Poppy",
@@ -192,7 +244,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Meeple",
+      "Bastion"
+    ]
   },
   "TFT17_Corki": {
     "id": "TFT17_Corki",
@@ -207,7 +263,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Meeple",
+      "Fateweaver"
+    ]
   },
   "TFT17_Veigar": {
     "id": "TFT17_Veigar",
@@ -222,7 +282,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Meeple",
+      "Replicator"
+    ]
   },
   "TFT17_Aatrox": {
     "id": "TFT17_Aatrox",
@@ -237,7 +301,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "N.O.V.A.",
+      "Bastion"
+    ]
   },
   "TFT17_Caitlyn": {
     "id": "TFT17_Caitlyn",
@@ -252,7 +320,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "N.O.V.A.",
+      "Fateweaver"
+    ]
   },
   "TFT17_Maokai": {
     "id": "TFT17_Maokai",
@@ -267,7 +339,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "N.O.V.A.",
+      "Brawler"
+    ]
   },
   "TFT17_Kindred": {
     "id": "TFT17_Kindred",
@@ -282,7 +358,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "N.O.V.A.",
+      "Challenger"
+    ]
   },
   "TFT17_Kaisa": {
     "id": "TFT17_Kaisa",
@@ -297,7 +377,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Dark Star",
+      "Rogue"
+    ]
   },
   "TFT17_Karma": {
     "id": "TFT17_Karma",
@@ -312,7 +396,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Dark Star",
+      "Voyager"
+    ]
   },
   "TFT17_Jhin": {
     "id": "TFT17_Jhin",
@@ -327,7 +415,12 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Dark Star",
+      "Eradicator",
+      "Sniper"
+    ]
   },
   "TFT17_Urgot": {
     "id": "TFT17_Urgot",
@@ -342,7 +435,12 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Mecha",
+      "Brawler",
+      "Marauder"
+    ]
   },
   "TFT17_AurelionSol": {
     "id": "TFT17_AurelionSol",
@@ -357,7 +455,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Mecha",
+      "Conduit"
+    ]
   },
   "TFT17_Galio": {
     "id": "TFT17_Galio",
@@ -372,7 +474,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Mecha",
+      "Voyager"
+    ]
   },
   "TFT17_Viktor": {
     "id": "TFT17_Viktor",
@@ -387,7 +493,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Psionic",
+      "Conduit"
+    ]
   },
   "TFT17_Pyke": {
     "id": "TFT17_Pyke",
@@ -402,7 +512,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Psionic",
+      "Voyager"
+    ]
   },
   "TFT17_MasterYi": {
     "id": "TFT17_MasterYi",
@@ -417,7 +531,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Psionic",
+      "Marauder"
+    ]
   },
   "TFT17_Gragas": {
     "id": "TFT17_Gragas",
@@ -432,7 +550,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Psionic",
+      "Brawler"
+    ]
   },
   "TFT17_Teemo": {
     "id": "TFT17_Teemo",
@@ -447,7 +569,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Space Groove",
+      "Shepherd"
+    ]
   },
   "TFT17_Nasus": {
     "id": "TFT17_Nasus",
@@ -462,7 +588,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Space Groove",
+      "Vanguard"
+    ]
   },
   "TFT17_Gwen": {
     "id": "TFT17_Gwen",
@@ -477,7 +607,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Space Groove",
+      "Rogue"
+    ]
   },
   "TFT17_Samira": {
     "id": "TFT17_Samira",
@@ -492,7 +626,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Space Groove",
+      "Sniper"
+    ]
   },
   "TFT17_Ornn": {
     "id": "TFT17_Ornn",
@@ -507,7 +645,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Space Groove",
+      "Bastion"
+    ]
   },
   "TFT17_Nami": {
     "id": "TFT17_Nami",
@@ -522,7 +664,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Space Groove",
+      "Replicator"
+    ]
   },
   "TFT17_Blitzcrank": {
     "id": "TFT17_Blitzcrank",
@@ -537,7 +683,12 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Party Animal",
+      "Space Groove",
+      "Vanguard"
+    ]
   },
   "TFT17_Sona": {
     "id": "TFT17_Sona",
@@ -552,7 +703,12 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Commander",
+      "Psionic",
+      "Shepherd"
+    ]
   },
   "TFT17_TwistedFate": {
     "id": "TFT17_TwistedFate",
@@ -567,7 +723,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Stargazer",
+      "Fateweaver"
+    ]
   },
   "TFT17_Talon": {
     "id": "TFT17_Talon",
@@ -582,7 +742,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Stargazer",
+      "Rogue"
+    ]
   },
   "TFT17_Jax": {
     "id": "TFT17_Jax",
@@ -597,7 +761,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Stargazer",
+      "Bastion"
+    ]
   },
   "TFT17_Lulu": {
     "id": "TFT17_Lulu",
@@ -612,7 +780,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Stargazer",
+      "Replicator"
+    ]
   },
   "TFT17_Nunu": {
     "id": "TFT17_Nunu",
@@ -627,7 +799,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Stargazer",
+      "Vanguard"
+    ]
   },
   "TFT17_Vex": {
     "id": "TFT17_Vex",
@@ -642,7 +818,10 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Doomer"
+    ]
   },
   "TFT17_Riven": {
     "id": "TFT17_Riven",
@@ -657,7 +836,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Timebreaker",
+      "Rogue"
+    ]
   },
   "TFT17_Shen": {
     "id": "TFT17_Shen",
@@ -672,7 +855,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Bulwark",
+      "Bastion"
+    ]
   },
   "TFT17_Milio": {
     "id": "TFT17_Milio",
@@ -687,7 +874,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Timebreaker",
+      "Fateweaver"
+    ]
   },
   "TFT17_Ezreal": {
     "id": "TFT17_Ezreal",
@@ -702,7 +893,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Timebreaker",
+      "Sniper"
+    ]
   },
   "TFT17_Leona": {
     "id": "TFT17_Leona",
@@ -717,7 +912,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Arbiter",
+      "Vanguard"
+    ]
   },
   "TFT17_Zoe": {
     "id": "TFT17_Zoe",
@@ -732,7 +931,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Arbiter",
+      "Conduit"
+    ]
   },
   "TFT17_Diana": {
     "id": "TFT17_Diana",
@@ -747,7 +950,11 @@
       "y": 0,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Arbiter",
+      "Challenger"
+    ]
   },
   "TFT17_Leblanc": {
     "id": "TFT17_Leblanc",
@@ -762,7 +969,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Arbiter",
+      "Shepherd"
+    ]
   },
   "TFT17_Chogath": {
     "id": "TFT17_Chogath",
@@ -777,7 +988,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Dark Star",
+      "Brawler"
+    ]
   },
   "TFT17_Lissandra": {
     "id": "TFT17_Lissandra",
@@ -792,7 +1007,12 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Dark Star",
+      "Shepherd",
+      "Replicator"
+    ]
   },
   "TFT17_Zed": {
     "id": "TFT17_Zed",
@@ -807,7 +1027,10 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Galaxy Hunter"
+    ]
   },
   "TFT17_IvernMinion": {
     "id": "TFT17_IvernMinion",
@@ -822,7 +1045,12 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Meeple",
+      "Shepherd",
+      "Voyager"
+    ]
   },
   "TFT17_MissFortune_TraitClone": {
     "id": "TFT17_MissFortune_TraitClone",
@@ -837,7 +1065,8 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": []
   },
   "TFT17_Mordekaiser": {
     "id": "TFT17_Mordekaiser",
@@ -852,7 +1081,12 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Dark Star",
+      "Conduit",
+      "Vanguard"
+    ]
   },
   "TFT17_Xayah": {
     "id": "TFT17_Xayah",
@@ -867,7 +1101,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Stargazer",
+      "Sniper"
+    ]
   },
   "TFT17_Graves": {
     "id": "TFT17_Graves",
@@ -882,7 +1120,10 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Factory New"
+    ]
   },
   "TFT17_TahmKench": {
     "id": "TFT17_TahmKench",
@@ -897,7 +1138,11 @@
       "y": 48,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Oracle",
+      "Brawler"
+    ]
   },
   "TFT17_Rhaast": {
     "id": "TFT17_Rhaast",
@@ -912,7 +1157,10 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Redeemer"
+    ]
   },
   "TFT17_RekSai": {
     "id": "TFT17_RekSai",
@@ -927,7 +1175,11 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Primordian",
+      "Brawler"
+    ]
   },
   "TFT17_Pantheon": {
     "id": "TFT17_Pantheon",
@@ -942,7 +1194,12 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Timebreaker",
+      "Brawler",
+      "Replicator"
+    ]
   },
   "TFT17_Morgana": {
     "id": "TFT17_Morgana",
@@ -957,6 +1214,9 @@
       "y": 96,
       "w": 48,
       "h": 48
-    }
+    },
+    "traits": [
+      "Dark Lady"
+    ]
   }
 }

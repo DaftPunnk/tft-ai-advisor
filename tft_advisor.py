@@ -36,7 +36,17 @@ import tempfile
 import threading
 import time
 from datetime import datetime
+from pathlib import Path
 
+# Windows 上必须先 import torch (经由 sentence_transformers), 再 import PyQt5。
+# 反过来的话 PyQt5 会先加载一个冲突的 DLL, 导致 torch 的 c10.dll
+# 初始化失败 (OSError WinError 1114)。
+# On Windows, torch (via sentence_transformers) MUST be imported before PyQt5.
+# Otherwise PyQt5 loads a conflicting DLL first and torch's c10.dll fails to
+# initialize (OSError WinError 1114).
+from sentence_transformers import SentenceTransformer
+
+import chromadb
 import cv2
 import keyboard
 import mss
@@ -58,7 +68,7 @@ HOTKEY = "f9"
 RECORD_START_KEY = "f7"
 RECORD_STOP_KEY = "f8"
 QUIT_KEY = "f10"                   # 按 F10 退出脚本
-MAX_SIDE = 1024                    # 截图长边上限,越小越快
+MAX_SIDE = 1920                    # 截图长边上限,越小越快
 MODEL = "claude-haiku-4-5-20251001"  # 最快。也可 claude-sonnet-4-6 / claude-opus-4-7
 
 RECORD_FPS = 15                    # 录屏帧率 (15 平衡流畅度和文件大小)
@@ -67,13 +77,81 @@ RECORD_DIR = r"D:\TFT_AI\recordings"
 
 SYSTEM_PROMPT = "你是 TFT (云顶之弈) 大师级玩家,始终用简洁中文回答,不讲废话。"
 
-USER_TEMPLATE = """用 Read 工具读取这张 TFT 游戏截图: {path}
+# v3 RAG: 单次 Claude 调用。
+# v2 是两步 (Claude 提关键词 → 查 RAG → Claude 给建议),要走两次 Claude 往返,
+# 实测延迟 ~10s,体感"按 F9 → 看到建议"明显慢。
+# v3 改为启动时一次性预查 RAG (固定宽泛 query, 拿两个集合各 top-K),整段 context
+# 缓存到 CACHED_RAG_CONTEXT,F9 直接复用 → 只剩 1 次 Claude 调用,目标 ≤5s。
+# 代价: KB context 与当前局势无关 (是固定的 top-K),但 Claude 能从截图本身识别
+# 商店英雄 + 羁绊,然后从 context 里挑相关条目使用。
+# v3: single Claude call. v2 needed two roundtrips (~10s). v3 precomputes RAG
+# once at startup with a fixed broad query and caches the context for every F9
+# press, leaving only one Claude call (~5s target). Trade-off: context is no
+# longer screenshot-specific, but Claude reads the shop straight from the
+# screenshot and picks relevant KB entries from the cached top-K.
+USER_TEMPLATE_ADVISE = """用 Read 工具读取这张 TFT 游戏截图: {path}
 
-读完后回答:
+下面是从我自建知识库 (TFT Set 17) 检索到的相关羁绊/英雄信息,作为权威参考:
+
+---KB CONTEXT START---
+{context}
+---KB CONTEXT END---
+
+回答:
 1. 商店 5 格从左到右分别是哪些英雄?
-2. 用一句话给出购买建议(结合当前羁绊 / 等级 / 血量 / 经济)。
+2. 用一句话给出购买建议(结合当前羁绊 / 等级 / 血量 / 经济,并以上面 KB 信息为准)。
 
 严格限制: 整个回复不超过 5 行,不要解释推理过程,直接给结论。"""
+
+# ============ RAG 知识库初始化 / RAG knowledge base init ============
+# 启动时一次性加载,后续 F9 复用,避免每次都付 ~5s 模型加载时间。
+# Loaded once at import; reused on every F9 press to avoid the ~5s model load cost.
+# 路径和模型名与 scripts/query_knowledge.py 保持一致。
+# Path and model name mirror scripts/query_knowledge.py.
+REPO_ROOT = Path(__file__).resolve().parent
+CHROMA_DB_PATH = REPO_ROOT / "data" / "chroma_db"
+EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
+RAG_TOP_K = 10
+RAG_COLLECTIONS = ("tft_champions", "tft_traits")
+# 用一个语义"中性"的宽泛 query 喂给 SentenceTransformer,只为了拿到 top-K 条目,
+# 不指望它精确命中具体英雄。
+# Broad, semantically-neutral query — we just want top-K representative entries
+# from each collection, not a specific-champion hit.
+RAG_BROAD_QUERY = "TFT Set 17 champion trait overview"
+
+print(f"[TFT Advisor] Loading embedding model {EMBED_MODEL_NAME}...")
+EMBED_MODEL = SentenceTransformer(EMBED_MODEL_NAME)
+print(f"[TFT Advisor] Opening ChromaDB at {CHROMA_DB_PATH}")
+CHROMA_CLIENT = chromadb.PersistentClient(path=str(CHROMA_DB_PATH))
+
+
+def _build_cached_rag_context() -> str:
+    """
+    启动时一次性查 RAG, 把两个集合各 top-K 拼成一段 context 字符串。
+    Build the RAG context once at startup: top-K from each collection,
+    concatenated into a single string the prompt can embed verbatim.
+    """
+    query_embedding = EMBED_MODEL.encode(
+        [RAG_BROAD_QUERY], convert_to_numpy=True
+    ).tolist()
+    sections: list[str] = []
+    for col_name in RAG_COLLECTIONS:
+        collection = CHROMA_CLIENT.get_collection(name=col_name)
+        results = collection.query(
+            query_embeddings=query_embedding, n_results=RAG_TOP_K
+        )
+        docs = results["documents"][0]
+        sections.append(
+            f"[{col_name} top-{RAG_TOP_K}]\n" + "\n---\n".join(docs)
+        )
+    return "\n\n".join(sections)
+
+
+print("[TFT Advisor] Building cached RAG context...")
+CACHED_RAG_CONTEXT = _build_cached_rag_context()
+print(
+    f"[TFT Advisor] RAG context cached ({len(CACHED_RAG_CONTEXT)} chars)"
+)
 # =========================================
 
 
@@ -110,10 +188,10 @@ def capture_to_tempfile() -> str:
 # 它会持续 yield 一段段消息 (像聊天打字), 我们用 `async for` 一段段读。
 # Why async here? Because SDK's `query` streams messages incrementally
 # (token-by-token style); `async for` is the natural way to consume it.
-async def ask_claude(img_path: str) -> str:
+async def ask_claude(prompt: str) -> str:
     """
-    把截图丢给 Claude, 流式拼接回复并返回完整字符串。
-    Send screenshot to Claude, accumulate streamed reply, return full text.
+    把任意 prompt 丢给 Claude, 流式拼接回复并返回完整字符串。
+    Send an arbitrary prompt to Claude, accumulate streamed reply, return full text.
     """
     opts = ClaudeAgentOptions(
         system_prompt=SYSTEM_PROMPT,
@@ -131,7 +209,7 @@ async def ask_claude(img_path: str) -> str:
     # 这里只关心助手发来的 TextBlock, 把文字一段段拼起来。
     # `async for` yields once per streamed message. We only care about
     # AssistantMessage → TextBlock, concatenated into the final reply.
-    async for msg in query(prompt=USER_TEMPLATE.format(path=img_path), options=opts):
+    async for msg in query(prompt=prompt, options=opts):
         if isinstance(msg, AssistantMessage):
             for block in msg.content:
                 if isinstance(block, TextBlock):
@@ -343,20 +421,19 @@ class RecordOverlay(QWidget):
 
 def trigger(overlay: Overlay):
     """
-    F9 的工作流: 截图 → 异步问 Claude → 把回复显示到 Overlay。
-    F9 workflow: capture → ask Claude (async) → push reply to overlay.
-
-    本函数运行在 hotkey_loop 启动的"一次性"子线程里, 所以可以放心调
-    asyncio.run(...) 跑一个新事件循环, 不会跟 Qt 主事件循环打架。
-    Runs in a one-shot worker thread spawned by the hotkey handler, so
-    asyncio.run() can safely create its own loop without clashing with Qt.
+    F9 的工作流 (v3 RAG): 截图 → 单次 Claude 调用(带启动时预缓存的 context)。
+    F9 workflow (v3 RAG): screenshot → single Claude call with prebuilt context.
     """
     overlay.update_text.emit("📸 截图中...")
     path = None
     try:
         path = capture_to_tempfile()
         overlay.update_text.emit("🤔 分析中 (走 Pro 订阅额度)...")
-        reply = asyncio.run(ask_claude(path))
+        reply = asyncio.run(
+            ask_claude(
+                USER_TEMPLATE_ADVISE.format(path=path, context=CACHED_RAG_CONTEXT)
+            )
+        )
         overlay.update_text.emit(reply)
     except Exception as e:
         overlay.update_text.emit(f"❌ 错误: {e}")
