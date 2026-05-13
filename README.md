@@ -1,6 +1,8 @@
 # TFT AI Advisor
 
-A real-time AI coach for Teamfight Tactics. Press a hotkey, and Claude's vision model reads your current game state and shows tactical advice in an overlay window — no alt-tabbing, no stats sites, no interruption to your game.
+[English](README.md) | [中文](README.zh.md)
+
+A real-time AI coach for Teamfight Tactics. Press a hotkey, and Claude's vision model reads your current game state, retrieves relevant champion and trait data from a local vector database, and shows tactical advice in an overlay window.
 
 ## Motivation
 
@@ -15,23 +17,54 @@ This is also a personal experiment: how far can you get building a useful game a
 ## How It Works
 
 ```
+ONLINE (per F9 press):
+
   ┌─────────┐   F9    ┌──────────────┐   screenshot   ┌──────────────┐
   │  Player │────────▶│ keyboard hook│───────────────▶│ mss capture  │
   └─────────┘         └──────────────┘                └──────┬───────┘
                                                              │
-                                                             ▼
-  ┌──────────────┐    advice text   ┌──────────────────────────────┐
-  │ PyQt5 overlay│◀─────────────────│ Claude Opus 4.7 via agent-sdk│
-  └──────────────┘                  └──────────────────────────────┘
+                                       top-K chunks          ▼
+                          ┌──────────────┐         ┌──────────────────┐
+                          │  ChromaDB    │────────▶│ Claude Haiku 4.5 │
+                          │  retrieval   │         │ (vision + RAG)   │
+                          └──────────────┘         └────────┬─────────┘
+                                                            │ advice text
+                                                            ▼
+                                                   ┌──────────────┐
+                                                   │ PyQt5 overlay│
+                                                   └──────────────┘
+
+OFFLINE (built once, persisted to disk):
+
+  ┌─────────────────────┐  fetch   ┌──────────────┐    embed    ┌──────────────┐
+  │ Riot API +          │─────────▶│ JSON chunks  │────────────▶│ all-MiniLM-  │
+  │ CommunityDragon CDN │          │ (champs +    │             │ L6-v2        │
+  └─────────────────────┘          │  traits)     │             └──────┬───────┘
+                                   └──────────────┘                    │
+                                                                       ▼
+                                                              ┌────────────────┐
+                                                              │  ChromaDB      │
+                                                              │  (data/chroma) │
+                                                              └────────────────┘
 ```
 
-One screenshot, one vision call, one overlay update. That's the whole loop.
+One screenshot, one vector lookup, one vision call, one overlay update. That's the whole loop.
+
+## Why RAG?
+
+The v1 pipeline was vision-only: hand a screenshot to Claude and ask "what should I do?" That works for general TFT advice, but Claude doesn't know the S17-specific details — what numerical bonuses each trait gives at 2/4/6 breakpoints, how the eight Stargazer constellation variants differ, which trait combinations are commonly played together.
+
+v2 adds a retrieval layer: champion and trait data fetched from Riot's API + CommunityDragon, chunked into short text records, embedded with `sentence-transformers`, and stored in a local ChromaDB collection. Before each vision call, top-K relevant chunks get pulled into the prompt as reference.
+
+**Engineering tradeoff:** the current implementation queries ChromaDB once at startup with a broad query and caches the result, instead of querying per-press based on what the screenshot contains. The cached approach keeps latency predictable; a per-press dynamic query would be more precise but adds another round-trip before the vision call. That's a v3 problem.
 
 ## Tech Stack
 
 - **Python 3.10+**
 - **claude-agent-sdk** — agent runtime
-- **Claude Opus 4.7** — vision + reasoning
+- **Claude Haiku 4.5** — vision + reasoning
+- **sentence-transformers** (`all-MiniLM-L6-v2`) — text embeddings for the knowledge base
+- **ChromaDB** — local persistent vector database
 - **mss** — fast screen capture
 - **PyQt5** — frameless always-on-top overlay
 - **keyboard** — global hotkeys
@@ -62,9 +95,21 @@ Requires Python 3.10+.
 
 ```bash
 pip install claude-agent-sdk mss PyQt5 keyboard
+pip install sentence-transformers chromadb
 ```
 
-### 3. Clone and run
+### 3. Build the knowledge base
+
+Fetch S17 champion/trait data from Riot and CommunityDragon, then embed it into ChromaDB. Run these once (and re-run after a patch):
+
+```bash
+python scripts/fetch_riot_data.py    # writes data/champions_s17.json, traits_s17.json
+python scripts/build_knowledge.py    # embeds + persists to data/chroma_db/
+```
+
+ChromaDB persists to `data/chroma_db/`. After this step the advisor reads from disk on startup — you don't need to rebuild unless the data changes.
+
+### 4. Clone and run
 
 ```bash
 git clone <repo>
@@ -93,17 +138,20 @@ The overlay appears in the top-right and stays out of the way until you ask for 
 
 This is an MVP. Real issues you'll hit:
 
-- **Latency: 3–8 seconds.** Sometimes a round ends before advice lands.
-- **Unit misidentification.** Opus occasionally confuses visually similar champions or misreads gold totals. Sold slots and empty slots are sometimes misclassified. See `BUG_LOG.md` for recorded cases.
+- **Latency: 10–15 seconds.** RAG retrieval + a vision call on a 2560×1440 screenshot is not fast. Sometimes a round ends before advice lands.
+- **RAG context is a cached broad query**, not a per-screenshot lookup. Whatever's in the prompt was decided at startup; it doesn't adapt to what's actually on screen this round.
+- **Chunks are metadata-only.** Each record currently holds name / cost / traits — no detailed trait effects, no item stats, no constellation variants. So even when retrieval picks the right chunks, the model doesn't get much it couldn't already guess.
+- **Unit misidentification.** Claude occasionally confuses visually similar champions or misreads gold totals. Sold slots and empty slots are sometimes misclassified. See `BUG_LOG.md` for recorded cases.
 - **Hardcoded for 2560x1440.** Other resolutions will capture the wrong region.
 - **Single-file script.** No tests, no config file, no packaging.
 
 ## Roadmap (next 2 weeks)
 
-- Switch to Claude Sonnet + downscale screenshots + trim prompt → target <3s round-trip.
 - Review `BUG_LOG.md` misidentification patterns and add targeted prompt guardrails (e.g. explicit sold-slot handling, gold-digit disambiguation).
+- **Enrich chunks**: add detailed trait effects per breakpoint, Stargazer constellation variants, and item stat data. The retrieval layer is only as useful as the records it returns.
+- **Dynamic per-press RAG query**: after the screenshot is parsed, build a query from the detected champions/traits and re-hit ChromaDB before the vision call, instead of relying on the startup-cached context.
 
-That's it. No grand plans beyond those two.
+That's it. No grand plans beyond those.
 
 ## Acknowledgments
 
